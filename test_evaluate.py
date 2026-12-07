@@ -10,6 +10,22 @@ from evaluate import ROOT, score
 
 
 class EvaluationTests(unittest.TestCase):
+    def test_stress_suite(self):
+        cases = [
+            json.loads(line)
+            for line in (ROOT / "stress.jsonl").read_text(encoding="utf-8").splitlines()
+        ]
+        self.assertEqual(len({case["id"] for case in cases}), 8)
+        self.assertEqual(sum(case["expected"] is None for case in cases), 2)
+        for case in cases:
+            with self.subTest(case=case["id"]):
+                self.assertTrue(case["evidence"] and case["failure_hypothesis"])
+                self.assertTrue(all(span in case["document"] for span in case["evidence"]))
+                self.assertEqual(
+                    score(json.dumps({"answer": case["expected"]}), case["expected"]),
+                    "correct_abstention" if case["expected"] is None else "correct_answer",
+                )
+
     def test_challenge_annotations(self):
         cases = [
             json.loads(line)

@@ -86,6 +86,12 @@ On 7 December 2026, `mistral/mistral-small-latest` scored **8/8** on this suite 
 
 Run `./run-inspect.ps1 -Contrast` for three pairs that change one fact while keeping each question fixed. Mistral Small passed **3/3 pairs (6/6 cases)** in one run. A pair counts as correct only when both answers pass. See the [paired follow-up](FAILURE_ANALYSIS.md#paired-follow-up--7-december-2026) for the observed responses.
 
+### Stress suite
+
+Run `./run-inspect.ps1 -Stress` for eight document cases covering scoped revisions, long-context distractors, nested exceptions, source precedence, and multi-step routing with missing links. Each sample records its evidence and predicted failure mode. On 7 December 2026, `mistral/mistral-small-latest` passed **8/8** in one Inspect run. See the [failure analysis](FAILURE_ANALYSIS.md) for what this run does and does not establish.
+
+Ministral 3B scored **0/8** on the same suite under strict JSON validation and **7/8** in a diagnostic re-score after removing its Markdown fences. The remaining error was an unsupported location in S02. See the [comparison and hypotheses](FAILURE_ANALYSIS.md#stress-suite-comparison--7-december-2026).
+
 ### Agent workflow
 
 Run `./run-inspect.ps1 -Agent` to test four fictional appointments. The agent must resolve an appointment reference before querying the registry with the returned ID. Two cases return a status, one returns a terminal registry error, and one has no ticket ID. The scorer checks the exact tool sequence and arguments as well as the final JSON. The error cases catch fabricated statuses, forbidden retries and registry calls without a resolved ID. Live results are pending.

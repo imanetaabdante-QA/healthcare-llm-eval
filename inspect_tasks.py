@@ -36,6 +36,11 @@ def healthcare_challenge():
 
 
 @task
+def healthcare_stress():
+    return document_task(["stress.jsonl"])
+
+
+@task
 def healthcare_contrast():
     cases = {
         case["id"]: case

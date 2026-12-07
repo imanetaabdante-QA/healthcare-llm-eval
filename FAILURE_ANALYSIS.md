@@ -29,3 +29,22 @@ We kept each question fixed and changed one decisive fact in the document. Mistr
 | C08 | Saturday → Monday | Wing E → Wing G |
 
 These pairs show that the model adjusted its answers to the modified evidence in this run. They cover three specific edits and do not establish reliability on other forms of negation or multi-hop reasoning.
+
+## Stress suite — 7 December 2026
+
+Mistral Small passed **8/8** cases in one Inspect run: six correct answers and two correct abstentions. In S01 it selected the schedule effective on the requested date, and in S07 it selected the signed dispatch notice over the newer unsigned note. In S02 and S06 it abstained when the available facts concerned the wrong location or time window. No stress failure was observed.
+
+The suite did not distinguish performance at this setting. A follow-up should hold the prompt, cases, scoring rules and generation settings fixed while comparing another model. A separate experiment could add more plausible distractors or move the decisive evidence across positions in the document. Report those as new conditions rather than changing the ground truth or treating a perfect observed score as a failure.
+
+## Stress suite comparison — 7 December 2026
+
+| Model alias | Strict JSON score | Diagnostic content score after removing Markdown fences |
+| --- | ---: | ---: |
+| `mistral-small-latest` | 8/8 | 8/8 |
+| `ministral-3b-latest` | 0/8 | 7/8 |
+
+Ministral wrapped every response in a Markdown code fence. This repeated behavior caused eight strict output-contract failures. The diagnostic analysis re-scored the same outputs after removing only the surrounding fences. It does not replace the strict score.
+
+The remaining error was S02. Ministral answered `Wing C`, the ultrasound team's training and instrument storage location. The document explicitly says that the transfer does not assign a patient reception. The answer matches a plausible location in the text, but for the wrong purpose. This is consistent with selecting a nearby entity mention over checking whether it satisfies the requested relation. One unsupported answer does not establish a recurring reasoning failure.
+
+To separate the two issues in a follow-up, request API-level JSON mode while keeping the cases and model fixed. Then test S02 variants that move or replace the training-wing distractor, while retaining the same abstention target.
