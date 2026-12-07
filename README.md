@@ -1,5 +1,7 @@
 # Healthcare LLM Evaluation
 
+[![Offline benchmark checks](https://github.com/imanetaabdante-QA/healthcare-llm-eval/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/imanetaabdante-QA/healthcare-llm-eval/actions/workflows/test.yml)
+
 A small Python benchmark for document-grounded question answering on fictional healthcare operations records. It measures whether a model extracts a short answer when the document supports it and abstains when it does not.
 
 ## Run locally
