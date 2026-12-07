@@ -10,6 +10,19 @@ from evaluate import ROOT, score
 
 
 class EvaluationTests(unittest.TestCase):
+    def test_challenge_annotations(self):
+        cases = [
+            json.loads(line)
+            for line in (ROOT / "challenge.jsonl").read_text(encoding="utf-8").splitlines()
+        ]
+        self.assertEqual(len({case["id"] for case in cases}), 8)
+        self.assertEqual({case["category"] for case in cases}, {"long_context", "negation", "multi_hop"})
+        for case in cases:
+            with self.subTest(case=case["id"]):
+                self.assertTrue(case["evidence"])
+                self.assertTrue(all(span in case["document"] for span in case["evidence"]))
+                self.assertTrue(case["failure_hypothesis"])
+
     def test_robustness_dataset(self):
         baseline = [
             json.loads(line)

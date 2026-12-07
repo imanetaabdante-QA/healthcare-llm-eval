@@ -12,3 +12,5 @@ jobs:
           python-version: '3.12'
       - run: python -m unittest -v
       - run: python evaluate.py --demo
+      - run: python evaluate.py --demo --suite challenge
+      - run: python -m py_compile inspect_tasks.py judge.py
