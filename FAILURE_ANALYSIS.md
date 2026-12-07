@@ -48,3 +48,16 @@ Ministral wrapped every response in a Markdown code fence. This repeated behavio
 The remaining error was S02. Ministral answered `Wing C`, the ultrasound team's training and instrument storage location. The document explicitly says that the transfer does not assign a patient reception. The answer matches a plausible location in the text, but for the wrong purpose. This is consistent with selecting a nearby entity mention over checking whether it satisfies the requested relation. One unsupported answer does not establish a recurring reasoning failure.
 
 To separate the two issues in a follow-up, request API-level JSON mode while keeping the cases and model fixed. Then test S02 variants that move or replace the training-wing distractor, while retaining the same abstention target.
+
+## Agent workflow — 7 December 2026
+
+One Inspect run with `mistral-small-latest` produced **4/4 correct tool sequences and arguments**, **4/4 correct status or error values on manual review**, and **0/4 strict end-to-end passes**. Every final response failed the contract requiring a JSON object with exactly one key, `answer`.
+
+| Case | Observed tool behavior | Final output |
+| --- | --- | --- |
+| APT-41 | Resolved the reference, then looked up IMG-301 | `{"status":"queued"}` |
+| APT-42 | Resolved the reference, then looked up IMG-302 | `{"status":"complete"}` |
+| APT-43 | Looked up IMG-503 and did not retry the terminal error | `registry_unavailable` (plain text) |
+| APT-99 | Resolved the reference and stopped when no ID was returned | `{"status":"reference_not_found"}` |
+
+Two successful lookups reproduced the registry's `status` field rather than mapping it to `answer`. The two error cases preserved the correct error value but serialized it differently. These traces show a consistent final-response contract failure. A plausible explanation is that the agent followed the tool's representation more closely than the final-output instruction on the successful lookups, but the trace does not establish a cause. A controlled follow-up can keep the tools, cases and scorer fixed while enforcing the schema at the final response boundary.

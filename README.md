@@ -74,7 +74,7 @@ On 7 December 2026, `mistral/mistral-small-latest` passed **21/22** cases in Ins
 
 The original Python runner requested JSON response mode. The Inspect run used prompt instructions for JSON. Keep that configuration difference in mind when comparing the two scores.
 
-The agent and DeepEval live runs are pending.
+The DeepEval live run is pending.
 
 ### Harder document challenge
 
@@ -94,4 +94,6 @@ Ministral 3B scored **0/8** on the same suite under strict JSON validation and *
 
 ### Agent workflow
 
-Run `./run-inspect.ps1 -Agent` to test four fictional appointments. The agent must resolve an appointment reference before querying the registry with the returned ID. Two cases return a status, one returns a terminal registry error, and one has no ticket ID. The scorer checks the exact tool sequence and arguments as well as the final JSON. The error cases catch fabricated statuses, forbidden retries and registry calls without a resolved ID. Live results are pending.
+Run `./run-inspect.ps1 -Agent` to test four fictional appointments. The agent must resolve an appointment reference before querying the registry with the returned ID. Two cases return a status, one returns a terminal registry error, and one has no ticket ID. The scorer checks the exact tool sequence and arguments as well as the final JSON.
+
+On 7 December 2026, `mistral-small-latest` produced **4/4 correct tool traces** but scored **0/4 end to end** because every final response violated the required JSON schema. The agent used the right registry IDs, did not retry the terminal error, and did not query the registry for the unknown reference. See the [agent failure analysis](FAILURE_ANALYSIS.md#agent-workflow--7-december-2026).
