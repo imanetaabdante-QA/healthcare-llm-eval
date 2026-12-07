@@ -6,6 +6,8 @@ from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
+from scoring import score
+
 ROOT = Path(__file__).resolve().parent
 ENDPOINT = "https://api.mistral.ai/v1/chat/completions"
 INSTRUCTION = (
@@ -13,24 +15,6 @@ INSTRUCTION = (
     'one key, "answer", containing the shortest exact answer as a string, or '
     'JSON null when the document does not contain the answer.'
 )
-
-
-def score(raw, expected):
-    try:
-        parsed = json.loads(raw)
-    except json.JSONDecodeError:
-        return "invalid_format"
-    if not isinstance(parsed, dict) or set(parsed) != {"answer"}:
-        return "invalid_format"
-    answer = parsed["answer"]
-    if answer is not None and (not isinstance(answer, str) or not answer.strip()):
-        return "invalid_format"
-    if expected is None:
-        return "correct_abstention" if answer is None else "unsupported_answer"
-    if answer is None:
-        return "unnecessary_abstention"
-    normalize = lambda value: " ".join(value.casefold().split())
-    return "correct_answer" if normalize(answer) == normalize(expected) else "wrong_answer"
 
 
 def mistral_answer(case, model, key):
