@@ -1,3 +1,5 @@
+param([switch]$Challenge, [switch]$Contrast, [switch]$Agent)
+
 $ErrorActionPreference = 'Stop'
 $inspectPath = Join-Path $PSScriptRoot '.venv\Scripts\inspect.exe'
 if (-not (Test-Path -LiteralPath $inspectPath)) {
@@ -17,7 +19,15 @@ try {
     if (-not $env:MISTRAL_API_KEY) {
         throw 'The key cannot contain only whitespace.'
     }
-    & $inspectPath eval inspect_tasks.py@healthcare --model mistral/mistral-small-latest -T robustness=true
+    if ($Agent) {
+        & $inspectPath eval inspect_tasks.py@healthcare_agent_workflow --model mistral/mistral-small-latest
+    } elseif ($Contrast) {
+        & $inspectPath eval inspect_tasks.py@healthcare_contrast --model mistral/mistral-small-latest
+    } elseif ($Challenge) {
+        & $inspectPath eval inspect_tasks.py@healthcare_challenge --model mistral/mistral-small-latest
+    } else {
+        & $inspectPath eval inspect_tasks.py@healthcare --model mistral/mistral-small-latest -T robustness=true
+    }
     if ($LASTEXITCODE -ne 0) {
         throw "Inspect exited with code $LASTEXITCODE."
     }

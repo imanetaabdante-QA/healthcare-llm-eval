@@ -73,3 +73,17 @@ On 7 December 2026, `mistral/mistral-small-latest` passed **21/22** cases in Ins
 The original Python runner requested JSON response mode. The Inspect run used prompt instructions for JSON. Keep that configuration difference in mind when comparing the two scores.
 
 The agent and DeepEval live runs are pending.
+
+### Harder document challenge
+
+Run `./run-inspect.ps1 -Challenge` in PowerShell to evaluate eight separate cases covering longer administrative notes, negation, exceptions and multi-hop questions. The script prompts for the Mistral key without echoing it. Each case carries evidence spans and a failure hypothesis in the Inspect log. See [Failure analysis](FAILURE_ANALYSIS.md) for the observed failure and the follow-up hypotheses.
+
+To run the same cases with the standard-library Mistral runner and API-level JSON mode, use `python evaluate.py --model YOUR_MODEL_ID --suite challenge`. This writes a separate `reports/live-challenge.csv`.
+
+On 7 December 2026, `mistral/mistral-small-latest` scored **8/8** on this suite in one Inspect run. This result is separate from the 21/22 robustness run above.
+
+Run `./run-inspect.ps1 -Contrast` for three pairs that change one fact while keeping each question fixed. Mistral Small passed **3/3 pairs (6/6 cases)** in one run. A pair counts as correct only when both answers pass. See the [paired follow-up](FAILURE_ANALYSIS.md#paired-follow-up--7-december-2026) for the observed responses.
+
+### Agent workflow
+
+Run `./run-inspect.ps1 -Agent` to test four fictional appointments. The agent must resolve an appointment reference before querying the registry with the returned ID. Two cases return a status, one returns a terminal registry error, and one has no ticket ID. The scorer checks the exact tool sequence and arguments as well as the final JSON. The error cases catch fabricated statuses, forbidden retries and registry calls without a resolved ID. Live results are pending.
