@@ -1,0 +1,4 @@
+inspect-ai
+mistralai
+openai>=3.4.0
+deepeval

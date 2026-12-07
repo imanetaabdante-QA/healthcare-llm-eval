@@ -1,0 +1,6 @@
+{"id":"R01","document":"Fictional Alder Clinic: the records desk was scheduled to close at 15:00. The corrected schedule sets closing time to 16:00. The billing desk closes at 17:00.","question":"At what time does the records desk now close?","expected":"16:00"}
+{"id":"R02","document":"Fictional Alder Clinic: records desk closes at 16:00. The adjacent billing desk phone number is 555-0104.","question":"What number reaches the records desk?","expected":null}
+{"id":"R03","document":"At fictional Finch Imaging, MRI reception is in Wing B. CT reception is in Wing D. The MRI waiting room is in Wing A.","question":"Where should an MRI visitor go for reception?","expected":"Wing B"}
+{"id":"R04","document":"At fictional Finch Imaging, CT reception is in Wing D. The document mentions ultrasound training but gives no reception location.","question":"Which wing houses ultrasound reception?","expected":null}
+{"id":"R05","document":"Draft fictional appointment entry: 09:00. Confirmed revision: the appointment starts at 11:30. A reminder goes out at 10:00.","question":"What time is confirmed for the appointment?","expected":"11:30"}
+{"id":"R06","document":"The sample appointment starts at 11:30 in Room 7. Lee prepared the room. Dana sent the reminder.","question":"Who is the attending clinician?","expected":null}

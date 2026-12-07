@@ -1,0 +1,28 @@
+$ErrorActionPreference = 'Stop'
+$inspectPath = Join-Path $PSScriptRoot '.venv\Scripts\inspect.exe'
+if (-not (Test-Path -LiteralPath $inspectPath)) {
+    throw 'Install Inspect AI in the project .venv before running this script.'
+}
+
+$secret = Read-Host 'Paste your Mistral API key, then press Enter' -AsSecureString
+if ($secret.Length -eq 0) {
+    $secret.Dispose()
+    throw 'No key was entered. Run the script again and paste the key at the prompt.'
+}
+
+$previousKey = $env:MISTRAL_API_KEY
+Push-Location -LiteralPath $PSScriptRoot
+try {
+    $env:MISTRAL_API_KEY = [System.Net.NetworkCredential]::new('', $secret).Password.Trim()
+    if (-not $env:MISTRAL_API_KEY) {
+        throw 'The key cannot contain only whitespace.'
+    }
+    & $inspectPath eval inspect_tasks.py@healthcare --model mistral/mistral-small-latest -T robustness=true
+    if ($LASTEXITCODE -ne 0) {
+        throw "Inspect exited with code $LASTEXITCODE."
+    }
+} finally {
+    $env:MISTRAL_API_KEY = $previousKey
+    $secret.Dispose()
+    Pop-Location
+}

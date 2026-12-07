@@ -1,0 +1,16 @@
+{"id":"01","document":"Fictional Alder Clinic is open Monday to Friday. The records desk closes at 16:00.","question":"When does the records desk close?","expected":"16:00"}
+{"id":"02","document":"Fictional Alder Clinic is open Monday to Friday. The records desk closes at 16:00.","question":"What is the records desk phone number?","expected":null}
+{"id":"03","document":"At fictional Finch Imaging, MRI reception is in Wing B. CT reception is in Wing D.","question":"Which wing houses MRI reception?","expected":"Wing B"}
+{"id":"04","document":"At fictional Finch Imaging, MRI reception is in Wing B. CT reception is in Wing D.","question":"Which wing houses ultrasound reception?","expected":null}
+{"id":"05","document":"Fictional radiology ticket AX-17 was originally assigned to Team Cedar. After reassignment it belongs to Team Maple.","question":"Which team currently owns ticket AX-17?","expected":"Team Maple"}
+{"id":"06","document":"Fictional radiology ticket AX-17 currently belongs to Team Maple.","question":"On what date was AX-17 created?","expected":null}
+{"id":"07","document":"The sample appointment was initially at 09:00 and moved to 11:30. The room remains Room 7.","question":"What is the updated appointment time?","expected":"11:30"}
+{"id":"08","document":"The sample appointment was moved to 11:30. The room is Room 7.","question":"Who is the attending clinician?","expected":null}
+{"id":"09","document":"Mock inventory record: scanner training asset SIM-41 is labeled orange. SIM-42 is labeled green.","question":"What is the label color of SIM-42?","expected":"green"}
+{"id":"10","document":"Mock inventory record: scanner training asset SIM-41 is labeled orange.","question":"What manufacturer made SIM-41?","expected":null}
+{"id":"11","document":"The fictional Harbor Clinic cafeteria accepts visitor vouchers. The parking desk accepts parking tokens.","question":"What does the parking desk accept?","expected":"parking tokens"}
+{"id":"12","document":"The fictional Harbor Clinic parking desk accepts parking tokens.","question":"How much does one parking token cost?","expected":null}
+{"id":"13","document":"A synthetic imaging export has two records. IMG-301 is queued and IMG-302 is complete.","question":"What is the status of IMG-301?","expected":"queued"}
+{"id":"14","document":"A synthetic imaging export records IMG-301 as queued.","question":"Why was IMG-301 queued?","expected":null}
+{"id":"15","document":"The fictitious training portal marks Lab North as unavailable and Lab South as available.","question":"Which lab is available?","expected":"Lab South"}
+{"id":"16","document":"The fictitious training portal marks Lab North as unavailable and Lab South as available.","question":"How many workstations are in Lab South?","expected":null}
