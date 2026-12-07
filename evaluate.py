@@ -43,13 +43,18 @@ def main():
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--demo", action="store_true", help="Use scripted responses without API calls.")
     mode.add_argument("--model", help="Mistral model ID for a live run.")
+    parser.add_argument("--suite", choices=["baseline", "challenge"], default="baseline")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     key = os.environ.get("MISTRAL_API_KEY")
     if args.model and not key:
         parser.error("Set the MISTRAL_API_KEY environment variable for a live run.")
-    cases = [json.loads(line) for line in (ROOT / "cases.jsonl").read_text(encoding="utf-8").splitlines()]
-    output = args.output or ROOT / "reports" / ("demo.csv" if args.demo else "live.csv")
+    filename = "cases.jsonl" if args.suite == "baseline" else "challenge.jsonl"
+    cases = [json.loads(line) for line in (ROOT / filename).read_text(encoding="utf-8").splitlines()]
+    run_name = "demo" if args.demo else "live"
+    if args.suite != "baseline":
+        run_name = f"{run_name}-{args.suite}"
+    output = args.output or ROOT / "reports" / f"{run_name}.csv"
     output.parent.mkdir(parents=True, exist_ok=True)
     source = "scripted-demo" if args.demo else args.model
     scripted_errors = {"02": '{"answer":"555-0100"}', "03": '{"answer":"Wing D"}', "04": "Unknown"}
